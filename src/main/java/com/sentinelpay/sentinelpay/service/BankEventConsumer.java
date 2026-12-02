@@ -22,9 +22,11 @@ public class BankEventConsumer {
     private static final Logger log = LoggerFactory.getLogger(BankEventConsumer.class);
 
     private final BankEventRepository eventRepo;
+    private final LiveSessionService liveSessions;
 
-    public BankEventConsumer(BankEventRepository eventRepo) {
+    public BankEventConsumer(BankEventRepository eventRepo, LiveSessionService liveSessions) {
         this.eventRepo = eventRepo;
+        this.liveSessions = liveSessions;
     }
 
     @KafkaListener(topics = TOPIC, batch = "true")
@@ -35,6 +37,17 @@ public class BankEventConsumer {
         }
         eventRepo.saveAll(batch);
         log.info("Stored {} events from Kafka", batch.size());
+
+        // a LOGOUT from the mini-bank closes that user's live session, which is then scored right away
+        for (BankEvent e : batch) {
+            if ("LOGOUT".equals(e.getEventType()) && SessionizationService.LIVE.equals(e.getScenario())) {
+                try {
+                    liveSessions.onLogout(e);
+                } catch (Exception ex) {
+                    log.warn("Could not close live session for user {}: {}", e.getUserId(), ex.getMessage());
+                }
+            }
+        }
     }
 
     public static String encode(BankEvent e) {

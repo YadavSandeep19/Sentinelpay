@@ -1,0 +1,215 @@
+[overlap=0.00 seed=42 split=grouped] sessions=30292 anomalous=257 test sessions=9097 test attacks=67
+   rule     alerts=   82 precision=0.646 recall=0.791 pr_auc=0.587
+   zscore   alerts=  252 precision=0.226 recall=0.851 pr_auc=0.657
+   iforest  alerts=   89 precision=0.449 recall=0.597 pr_auc=0.584
+   lof      alerts=  122 precision=0.385 recall=0.701 pr_auc=0.518
+   ocsvm    alerts=  141 precision=0.475 recall=1.000 pr_auc=0.977
+   forest   alerts=   85 precision=0.788 recall=1.000 pr_auc=1.000
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.00 seed=43 split=grouped] sessions=30112 anomalous=277 test sessions=8976 test attacks=80
+   rule     alerts=   91 precision=0.714 recall=0.812 pr_auc=0.653
+   zscore   alerts=  255 precision=0.267 recall=0.850 pr_auc=0.666
+   iforest  alerts=  123 precision=0.423 recall=0.650 pr_auc=0.600
+   lof      alerts=  166 precision=0.446 recall=0.925 pr_auc=0.587
+   ocsvm    alerts=  166 precision=0.476 recall=0.988 pr_auc=0.981
+   forest   alerts=   85 precision=0.929 recall=0.988 pr_auc=0.988
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.00 seed=44 split=grouped] sessions=30423 anomalous=304 test sessions=9062 test attacks=80
+   rule     alerts=   94 precision=0.691 recall=0.812 pr_auc=0.625
+   zscore   alerts=  273 precision=0.253 recall=0.863 pr_auc=0.611
+   iforest  alerts=  132 precision=0.364 recall=0.600 pr_auc=0.531
+   lof      alerts=  115 precision=0.443 recall=0.637 pr_auc=0.548
+   ocsvm    alerts=  191 precision=0.419 recall=1.000 pr_auc=0.999
+   forest   alerts=   80 precision=1.000 recall=1.000 pr_auc=1.000
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.00 seed=45 split=grouped] sessions=30166 anomalous=283 test sessions=9104 test attacks=88
+   rule     alerts=   93 precision=0.742 recall=0.784 pr_auc=0.628
+   zscore   alerts=  240 precision=0.317 recall=0.864 pr_auc=0.734
+   iforest  alerts=  142 precision=0.401 recall=0.648 pr_auc=0.559
+   lof      alerts=  157 precision=0.471 recall=0.841 pr_auc=0.734
+   ocsvm    alerts=  162 precision=0.531 recall=0.977 pr_auc=0.973
+   forest   alerts=   94 precision=0.904 recall=0.966 pr_auc=0.980
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.00 seed=46 split=grouped] sessions=30267 anomalous=279 test sessions=9121 test attacks=75
+   rule     alerts=   94 precision=0.681 recall=0.853 pr_auc=0.633
+   zscore   alerts=  241 precision=0.278 recall=0.893 pr_auc=0.743
+   iforest  alerts=  127 precision=0.386 recall=0.653 pr_auc=0.511
+   lof      alerts=  114 precision=0.404 recall=0.613 pr_auc=0.604
+   ocsvm    alerts=  146 precision=0.514 recall=1.000 pr_auc=0.999
+   forest   alerts=   75 precision=1.000 recall=1.000 pr_auc=1.000
+   ablation done for iforest
+   ablation done for lof
+[overlap=1.00 seed=42 split=grouped] sessions=30352 anomalous=247 test sessions=9120 test attacks=62
+   rule     alerts=  491 precision=0.096 recall=0.758 pr_auc=0.176
+   zscore   alerts=  214 precision=0.150 recall=0.516 pr_auc=0.390
+   iforest  alerts=  112 precision=0.286 recall=0.516 pr_auc=0.525
+   lof      alerts=  139 precision=0.237 recall=0.532 pr_auc=0.223
+   ocsvm    alerts=  129 precision=0.380 recall=0.790 pr_auc=0.746
+   forest   alerts=  108 precision=0.491 recall=0.855 pr_auc=0.854
+   ablation done for iforest
+   ablation done for lof
+[overlap=1.00 seed=43 split=grouped] sessions=30226 anomalous=262 test sessions=8943 test attacks=82
+   rule     alerts=  483 precision=0.097 recall=0.573 pr_auc=0.104
+   zscore   alerts=  252 precision=0.099 recall=0.305 pr_auc=0.281
+   iforest  alerts=  118 precision=0.432 recall=0.622 pr_auc=0.573
+   lof      alerts=  149 precision=0.329 recall=0.598 pr_auc=0.522
+   ocsvm    alerts=  164 precision=0.366 recall=0.732 pr_auc=0.725
+   forest   alerts=  131 precision=0.542 recall=0.866 pr_auc=0.873
+   ablation done for iforest
+   ablation done for lof
+[overlap=1.00 seed=44 split=grouped] sessions=30454 anomalous=283 test sessions=9046 test attacks=86
+   rule     alerts=  540 precision=0.104 recall=0.651 pr_auc=0.154
+   zscore   alerts=  242 precision=0.149 recall=0.419 pr_auc=0.333
+   iforest  alerts=  116 precision=0.405 recall=0.547 pr_auc=0.536
+   lof      alerts=  162 precision=0.284 recall=0.535 pr_auc=0.323
+   ocsvm    alerts=  152 precision=0.408 recall=0.721 pr_auc=0.699
+   forest   alerts=   87 precision=0.816 recall=0.826 pr_auc=0.842
+   ablation done for iforest
+   ablation done for lof
+[overlap=1.00 seed=45 split=grouped] sessions=30243 anomalous=287 test sessions=9063 test attacks=82
+   rule     alerts=  484 precision=0.114 recall=0.671 pr_auc=0.122
+   zscore   alerts=  204 precision=0.157 recall=0.390 pr_auc=0.365
+   iforest  alerts=  120 precision=0.350 recall=0.512 pr_auc=0.461
+   lof      alerts=   89 precision=0.292 recall=0.317 pr_auc=0.342
+   ocsvm    alerts=  155 precision=0.432 recall=0.817 pr_auc=0.762
+   forest   alerts=  156 precision=0.455 recall=0.866 pr_auc=0.866
+   ablation done for iforest
+   ablation done for lof
+[overlap=1.00 seed=46 split=grouped] sessions=30384 anomalous=284 test sessions=9068 test attacks=78
+   rule     alerts=  475 precision=0.109 recall=0.667 pr_auc=0.122
+   zscore   alerts=  275 precision=0.105 recall=0.372 pr_auc=0.249
+   iforest  alerts=  162 precision=0.228 recall=0.474 pr_auc=0.493
+   lof      alerts=  132 precision=0.364 recall=0.615 pr_auc=0.466
+   ocsvm    alerts=  129 precision=0.481 recall=0.795 pr_auc=0.727
+   forest   alerts=  104 precision=0.644 recall=0.859 pr_auc=0.865
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.50 seed=42 split=grouped] sessions=30143 anomalous=228 test sessions=9038 test attacks=54
+   rule     alerts=  284 precision=0.158 recall=0.833 pr_auc=0.304
+   zscore   alerts=  175 precision=0.194 recall=0.630 pr_auc=0.605
+   iforest  alerts=  177 precision=0.226 recall=0.741 pr_auc=0.701
+   lof      alerts=  121 precision=0.223 recall=0.500 pr_auc=0.244
+   ocsvm    alerts=  198 precision=0.247 recall=0.907 pr_auc=0.860
+   forest   alerts=   82 precision=0.598 recall=0.907 pr_auc=0.915
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.50 seed=43 split=grouped] sessions=29976 anomalous=238 test sessions=9052 test attacks=76
+   rule     alerts=  292 precision=0.188 recall=0.724 pr_auc=0.213
+   zscore   alerts=  164 precision=0.220 recall=0.474 pr_auc=0.499
+   iforest  alerts=  142 precision=0.387 recall=0.724 pr_auc=0.719
+   lof      alerts=  135 precision=0.185 recall=0.329 pr_auc=0.183
+   ocsvm    alerts=  268 precision=0.235 recall=0.829 pr_auc=0.811
+   forest   alerts=   97 precision=0.639 recall=0.816 pr_auc=0.831
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.50 seed=44 split=grouped] sessions=30423 anomalous=302 test sessions=9066 test attacks=77
+   rule     alerts=  258 precision=0.225 recall=0.753 pr_auc=0.322
+   zscore   alerts=  193 precision=0.228 recall=0.571 pr_auc=0.607
+   iforest  alerts=  137 precision=0.438 recall=0.779 pr_auc=0.765
+   lof      alerts=  130 precision=0.338 recall=0.571 pr_auc=0.377
+   ocsvm    alerts=  170 precision=0.388 recall=0.857 pr_auc=0.842
+   forest   alerts=  106 precision=0.642 recall=0.883 pr_auc=0.880
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.50 seed=45 split=grouped] sessions=30225 anomalous=284 test sessions=9065 test attacks=78
+   rule     alerts=  285 precision=0.225 recall=0.821 pr_auc=0.285
+   zscore   alerts=  194 precision=0.263 recall=0.654 pr_auc=0.608
+   iforest  alerts=  160 precision=0.356 recall=0.731 pr_auc=0.738
+   lof      alerts=  123 precision=0.309 recall=0.487 pr_auc=0.277
+   ocsvm    alerts=  293 precision=0.239 recall=0.897 pr_auc=0.868
+   forest   alerts=  111 precision=0.613 recall=0.872 pr_auc=0.905
+   ablation done for iforest
+   ablation done for lof
+[overlap=0.50 seed=46 split=grouped] sessions=30462 anomalous=294 test sessions=9176 test attacks=79
+   rule     alerts=  266 precision=0.226 recall=0.759 pr_auc=0.262
+   zscore   alerts=  186 precision=0.263 recall=0.620 pr_auc=0.570
+   iforest  alerts=  150 precision=0.340 recall=0.646 pr_auc=0.683
+   lof      alerts=  120 precision=0.308 recall=0.468 pr_auc=0.313
+   ocsvm    alerts=  186 precision=0.371 recall=0.873 pr_auc=0.806
+   forest   alerts=   99 precision=0.677 recall=0.848 pr_auc=0.899
+   ablation done for iforest
+   ablation done for lof
+
+=== Detector comparison (mean +- std over seeds) ===
+                       precision          recall              f1          pr_auc         roc_auc fp_def5_false_alert_share  n_seeds
+overlap detector                                                                                                                   
+0.0     forest    0.924 +- 0.078  0.991 +- 0.013  0.955 +- 0.044  0.993 +- 0.008  0.999 +- 0.001            0.076 +- 0.078        5
+        iforest    0.405 +- 0.03   0.63 +- 0.025  0.492 +- 0.022  0.557 +- 0.033  0.944 +- 0.011             0.595 +- 0.03        5
+        lof        0.43 +- 0.031   0.744 +- 0.12  0.543 +- 0.051  0.598 +- 0.074  0.995 +- 0.001             0.57 +- 0.031        5
+        ocsvm     0.483 +- 0.039  0.993 +- 0.009  0.649 +- 0.034  0.986 +- 0.011  0.998 +- 0.003            0.517 +- 0.039        5
+        rule      0.695 +- 0.032  0.811 +- 0.024  0.748 +- 0.019  0.625 +- 0.022  0.904 +- 0.012            0.305 +- 0.032        5
+        zscore     0.268 +- 0.03  0.864 +- 0.016  0.408 +- 0.035   0.682 +- 0.05   0.981 +- 0.01             0.732 +- 0.03        5
+0.5     forest    0.634 +- 0.027  0.865 +- 0.031  0.731 +- 0.015   0.886 +- 0.03  0.981 +- 0.012            0.366 +- 0.027        5
+        iforest     0.35 +- 0.07  0.724 +- 0.044  0.467 +- 0.071  0.721 +- 0.029  0.955 +- 0.008              0.65 +- 0.07        5
+        lof       0.273 +- 0.058  0.471 +- 0.079  0.344 +- 0.065  0.279 +- 0.065   0.912 +- 0.02            0.727 +- 0.058        5
+        ocsvm     0.296 +- 0.068  0.873 +- 0.028  0.438 +- 0.074  0.837 +- 0.025  0.954 +- 0.016            0.704 +- 0.068        5
+        rule      0.204 +- 0.027  0.778 +- 0.042  0.322 +- 0.034  0.277 +- 0.038  0.879 +- 0.021            0.796 +- 0.027        5
+        zscore    0.234 +- 0.027   0.59 +- 0.064  0.334 +- 0.033  0.578 +- 0.042  0.949 +- 0.009            0.766 +- 0.027        5
+1.0     forest      0.59 +- 0.13  0.854 +- 0.015  0.689 +- 0.081   0.86 +- 0.011  0.972 +- 0.013              0.41 +- 0.13        5
+        iforest    0.34 +- 0.075  0.534 +- 0.049  0.413 +- 0.071  0.518 +- 0.038  0.918 +- 0.019             0.66 +- 0.075        5
+        lof       0.301 +- 0.043  0.519 +- 0.106  0.377 +- 0.057  0.375 +- 0.107   0.92 +- 0.011            0.699 +- 0.043        5
+        ocsvm     0.413 +- 0.041  0.771 +- 0.038   0.537 +- 0.04  0.732 +- 0.021  0.895 +- 0.026            0.587 +- 0.041        5
+        rule      0.104 +- 0.007  0.664 +- 0.059   0.18 +- 0.011  0.136 +- 0.026   0.809 +- 0.03            0.896 +- 0.007        5
+        zscore    0.132 +- 0.024    0.4 +- 0.069  0.198 +- 0.034  0.324 +- 0.052  0.878 +- 0.026            0.868 +- 0.024        5
+
+=== RQ1 ablation, Isolation Forest ===
+                                                                               pr_auc          recall fp_def3_recall_at_budget    fp_at_budget     fp_def1_fpr  n_seeds
+overlap variant                                                                                                                                                        
+0.0     full                                                           0.557 +- 0.033   0.63 +- 0.025           0.528 +- 0.049   49.8 +- 3.544  0.008 +- 0.001        5
+        minus_authentication                                            0.508 +- 0.05  0.504 +- 0.087             0.44 +- 0.03   56.4 +- 4.758  0.009 +- 0.001        5
+        minus_behavioural                                               0.489 +- 0.05  0.478 +- 0.067            0.42 +- 0.069   58.2 +- 5.269  0.009 +- 0.002        5
+        minus_device                                                   0.603 +- 0.026  0.733 +- 0.115           0.669 +- 0.125   38.8 +- 9.806  0.008 +- 0.002        5
+        minus_temporal                                                 0.465 +- 0.037  0.387 +- 0.045           0.387 +- 0.045   60.6 +- 4.587  0.011 +- 0.001        5
+        minus_transactional                                            0.576 +- 0.026  0.625 +- 0.017           0.616 +- 0.017   42.8 +- 4.308  0.009 +- 0.001        5
+        only_transactional                                             0.546 +- 0.035  0.573 +- 0.033           0.573 +- 0.033   46.2 +- 4.167  0.009 +- 0.001        5
+        only_transactional+authentication                              0.628 +- 0.035  0.615 +- 0.103           0.578 +- 0.039   45.8 +- 4.534  0.009 +- 0.001        5
+        only_transactional+authentication+device                       0.445 +- 0.038  0.387 +- 0.045           0.387 +- 0.045   60.6 +- 4.587  0.012 +- 0.001        5
+        only_transactional+authentication+device+behavioural           0.483 +- 0.053   0.414 +- 0.07            0.414 +- 0.07   58.2 +- 7.833  0.011 +- 0.001        5
+        only_transactional+authentication+device+behavioural+temporal  0.589 +- 0.026  0.673 +- 0.033           0.594 +- 0.023   44.6 +- 2.871  0.008 +- 0.002        5
+0.5     full                                                           0.721 +- 0.029  0.724 +- 0.044           0.702 +- 0.032   40.0 +- 5.967  0.011 +- 0.002        5
+        minus_authentication                                           0.674 +- 0.036  0.726 +- 0.055           0.632 +- 0.031   45.0 +- 6.066   0.01 +- 0.001        5
+        minus_behavioural                                              0.712 +- 0.053  0.772 +- 0.061            0.684 +- 0.05   41.4 +- 5.953  0.012 +- 0.002        5
+        minus_device                                                   0.604 +- 0.025  0.624 +- 0.024           0.562 +- 0.041   50.4 +- 3.382  0.011 +- 0.003        5
+        minus_temporal                                                   0.506 +- 0.1   0.647 +- 0.14            0.56 +- 0.151  49.6 +- 13.705  0.011 +- 0.002        5
+        minus_transactional                                            0.638 +- 0.046  0.693 +- 0.037           0.615 +- 0.061    46.2 +- 7.25  0.012 +- 0.002        5
+        only_transactional                                              0.442 +- 0.04  0.591 +- 0.051           0.519 +- 0.046     53.6 +- 3.2  0.019 +- 0.005        5
+        only_transactional+authentication                               0.426 +- 0.06   0.685 +- 0.03           0.508 +- 0.099   54.8 +- 4.445  0.011 +- 0.002        5
+        only_transactional+authentication+device                       0.522 +- 0.036  0.676 +- 0.096           0.498 +- 0.047   54.6 +- 6.086  0.012 +- 0.002        5
+        only_transactional+authentication+device+behavioural           0.511 +- 0.083  0.669 +- 0.117           0.557 +- 0.116  49.8 +- 11.479  0.012 +- 0.003        5
+        only_transactional+authentication+device+behavioural+temporal  0.716 +- 0.038  0.727 +- 0.058           0.677 +- 0.048   41.8 +- 6.735  0.011 +- 0.002        5
+1.0     full                                                           0.518 +- 0.038  0.534 +- 0.049           0.516 +- 0.053   50.0 +- 7.563  0.009 +- 0.002        5
+        minus_authentication                                            0.508 +- 0.05   0.53 +- 0.043            0.51 +- 0.058   50.6 +- 7.088  0.009 +- 0.002        5
+        minus_behavioural                                               0.521 +- 0.06   0.537 +- 0.06           0.504 +- 0.051   51.2 +- 6.242  0.011 +- 0.001        5
+        minus_device                                                   0.323 +- 0.022  0.341 +- 0.016           0.314 +- 0.023   66.0 +- 3.225  0.011 +- 0.001        5
+        minus_temporal                                                  0.301 +- 0.02  0.359 +- 0.063           0.332 +- 0.074   64.8 +- 4.707  0.009 +- 0.001        5
+        minus_transactional                                            0.403 +- 0.015   0.41 +- 0.042            0.378 +- 0.03    61.2 +- 1.72   0.01 +- 0.001        5
+        only_transactional                                             0.226 +- 0.029   0.33 +- 0.045           0.281 +- 0.043   68.6 +- 3.262  0.011 +- 0.001        5
+        only_transactional+authentication                               0.178 +- 0.03  0.227 +- 0.062           0.201 +- 0.058   75.2 +- 2.713  0.011 +- 0.001        5
+        only_transactional+authentication+device                       0.364 +- 0.033  0.468 +- 0.056           0.399 +- 0.045   59.4 +- 5.122  0.013 +- 0.003        5
+        only_transactional+authentication+device+behavioural           0.288 +- 0.046  0.338 +- 0.087           0.319 +- 0.079   65.4 +- 7.965   0.01 +- 0.001        5
+        only_transactional+authentication+device+behavioural+temporal  0.509 +- 0.027   0.54 +- 0.048           0.509 +- 0.038   50.6 +- 6.651   0.01 +- 0.001        5
+
+=== RQ3 detector ranks under the five false-positive definitions (1 = best) ===
+ overlap detector  fp_def1_fpr  fp_def2_tpr_at_fpr  fp_def3_recall_at_budget  fp_def4_alert_reduction  fp_def5_false_alert_share
+     0.0  iforest            2                   5                         5                        5                          4
+     0.0      lof            3                   3                         4                        4                          3
+     0.0    ocsvm            4                   1                         1                        1                          2
+     0.0     rule            1                   4                         2                        2                          1
+     0.0   zscore            5                   2                         3                        3                          5
+     0.5  iforest            2                   2                         2                        2                          1
+     0.5      lof            1                   4                         4                        3                          3
+     0.5    ocsvm            4                   1                         1                        1                          2
+     0.5     rule            5                   5                         5                        4                          5
+     0.5   zscore            3                   3                         3                        5                          4
+     1.0  iforest            1                   2                         2                        3                          2
+     1.0      lof            3                   3                         3                        2                          3
+     1.0    ocsvm            2                   1                         1                        1                          1
+     1.0     rule            5                   5                         5                        4                          5
+     1.0   zscore            4                   4                         4                        5                          4
+
+Tables written to /home/sandeep/sentinelpay/ml/results
+Note: synthetic data, labels come from the generator. Not real fraud rates.

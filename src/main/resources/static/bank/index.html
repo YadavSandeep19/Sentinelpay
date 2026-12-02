@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelPay Bank</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5f6b7a; --line:#dfe4ea; --bg:#f4f6f8; --brand:#0f4c81; --bad:#b42318; --ok:#067647; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:14px 28px; display:flex; justify-content:space-between; align-items:center; }
+  header b { font-size:18px; letter-spacing:.3px; }
+  header a { color:#cfe0f1; font-size:13px; }
+  main { max-width:980px; margin:28px auto; padding:0 20px; display:grid; gap:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; }
+  h2 { margin:0 0 14px; font-size:17px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:6px; font-size:14px; }
+  button { margin-top:16px; padding:10px 18px; border:0; border-radius:6px; background:var(--brand); color:#fff; font-size:14px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .msg { margin-top:12px; font-size:14px; min-height:18px; }
+  .msg.err { color:var(--bad); } .msg.ok { color:var(--ok); }
+  .balance { font-size:30px; font-weight:600; margin:4px 0 2px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .demo { background:#fff8e6; border-color:#f3d48a; }
+  .demo h2 { color:#8a5a00; }
+  .demo table { font-size:13px; border-collapse:collapse; }
+  .demo td { padding:3px 14px 3px 0; }
+  .row { display:flex; gap:10px; align-items:center; }
+  .row input[type=checkbox] { width:auto; }
+  .hidden { display:none; }
+  @media (max-width:760px){ .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><b>SentinelPay Bank</b><a href="/monitor.html" target="_blank">Open security monitor</a></header>
+
+<main>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="grid2">
+    <div class="card">
+      <h2>Customer login</h2>
+      <label for="cid">Customer ID</label>
+      <input id="cid" type="number" min="1" value="1">
+      <label for="pwd">Password</label>
+      <input id="pwd" type="password" placeholder="Password">
+      <button onclick="login()">Log in</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <div class="card demo">
+      <h2>Demo controls</h2>
+      <p class="meta">These simulate where and how the customer logs in. Password for every demo customer is <b>demo123</b>.</p>
+      <label for="device">Device</label>
+      <select id="device">
+        <option value="known-1">Customer's registered phone</option>
+        <option value="known-2">Customer's registered laptop</option>
+        <option value="new">A new, unknown device</option>
+      </select>
+      <label for="region">Location</label>
+      <select id="region">
+        <option value="">Customer's home city</option>
+        <option>Delhi</option><option>Mumbai</option><option>Bengaluru</option>
+        <option>Kolkata</option><option>Chennai</option><option>Hyderabad</option>
+        <option>London</option><option>Dubai</option>
+      </select>
+      <div class="row" style="margin-top:14px">
+        <input id="usualHour" type="checkbox" checked>
+        <span class="meta">Use the customer's usual login hour for event times</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT VIEW -->
+  <section id="accountView" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Account</h2>
+        <div class="meta">Customer <span id="accId"></span></div>
+        <div class="balance">&#8377; <span id="accBal"></span></div>
+        <div class="meta">Device: <span id="accDev"></span> &middot; Location: <span id="accReg"></span></div>
+        <button class="secondary" onclick="logout()">Log out</button>
+      </div>
+      <div class="card demo">
+        <h2>Demo info</h2>
+        <p class="meta">Customer profile from the simulator. A real bank would not show this.</p>
+        <table>
+          <tr><td>Home city</td><td id="dHome"></td></tr>
+          <tr><td>Usual login hour</td><td id="dHour"></td></tr>
+          <tr><td>Usual transfer</td><td id="dAmt"></td></tr>
+          <tr><td>Registered devices</td><td id="dDev"></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h2>Transfer money</h2>
+        <label for="ben">To beneficiary</label>
+        <select id="ben"></select>
+        <label for="amt">Amount (&#8377;)</label>
+        <input id="amt" type="number" min="1" step="1">
+        <button onclick="transfer()">Send</button>
+        <div id="trMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <h2>Add beneficiary</h2>
+        <label for="benName">Beneficiary name</label>
+        <input id="benName" placeholder="e.g. Rahul Sharma">
+        <button onclick="addBen()">Add</button>
+        <div id="benMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+// one id per page load, so repeated failed logins come from the same "new" device
+const newDeviceId = "web-" + Math.random().toString(36).slice(2, 8);
+
+async function api(path, method = "GET", body) {
+  const res = await fetch("/bank/api" + path, {
+    method, headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined, credentials: "same-origin"
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data.error || ("Request failed (" + res.status + ")"));
+  return data;
+}
+
+function show(el, text, ok) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); }
+
+async function login() {
+  const dev = $("device").value;
+  try {
+    await api("/login", "POST", {
+      customerId: Number($("cid").value), password: $("pwd").value,
+      device: dev === "new" ? newDeviceId : dev, region: $("region").value,
+      usualHour: $("usualHour").checked
+    });
+    $("pwd").value = "";
+    $("loginMsg").textContent = "";
+    await loadAccount();
+  } catch (e) { show($("loginMsg"), e.message, false); }
+}
+
+async function loadAccount() {
+  const a = await api("/account");
+  $("accId").textContent = a.customerId;
+  $("accBal").textContent = a.balance.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+  $("accDev").textContent = a.device;
+  $("accReg").textContent = a.region;
+  $("dHome").textContent = a.demo.homeRegion;
+  $("dHour").textContent = a.demo.usualLoginHour + ":00";
+  $("dAmt").textContent = "₹ " + a.demo.usualTransferAmount.toLocaleString("en-IN");
+  $("dDev").textContent = a.demo.knownDevices;
+  $("ben").innerHTML = a.beneficiaries.map(b => `<option value="${b}">${b}</option>`).join("");
+  $("loginView").classList.add("hidden");
+  $("accountView").classList.remove("hidden");
+}
+
+async function transfer() {
+  try {
+    const r = await api("/transfer", "POST", { beneficiaryId: $("ben").value, amount: Number($("amt").value) });
+    show($("trMsg"), "Transfer done. New balance ₹ " + r.balance.toLocaleString("en-IN"), true);
+    $("amt").value = "";
+    await loadAccount();
+  } catch (e) { show($("trMsg"), e.message, false); }
+}
+
+async function addBen() {
+  try {
+    const r = await api("/beneficiary", "POST", { name: $("benName").value });
+    show($("benMsg"), "Added " + r.beneficiaryId, true);
+    $("benName").value = "";
+    await loadAccount();
+    $("ben").value = r.beneficiaryId;
+  } catch (e) { show($("benMsg"), e.message, false); }
+}
+
+async function logout() {
+  try { await api("/logout", "POST"); } catch (e) {}
+  $("accountView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  $("trMsg").textContent = ""; $("benMsg").textContent = "";
+}
+
+$("pwd").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+// resume if already logged in
+api("/account").then(() => loadAccount()).catch(() => {});
+</script>
+</body>
+</html>

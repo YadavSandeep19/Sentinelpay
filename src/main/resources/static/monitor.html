@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelPay Live Monitor</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5f6b7a; --line:#dfe4ea; --bg:#f4f6f8;
+          --high:#b42318; --med:#b54708; --low:#067647; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#1b2430; color:#fff; padding:14px 28px; display:flex; justify-content:space-between; align-items:center; }
+  header b { font-size:18px; }
+  header span { font-size:13px; color:#aab4c0; }
+  header a { color:#aab4c0; font-size:13px; margin-left:16px; }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:20px; padding:20px 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
+  h2 { margin:0 0 12px; font-size:15px; }
+  #feed { font-family:ui-monospace, "SFMono-Regular", Menlo, monospace; font-size:12px; max-height:78vh; overflow-y:auto; }
+  .ev { padding:6px 0; border-bottom:1px dashed var(--line); }
+  .ev.new { animation: flash 1.4s ease-out; }
+  @keyframes flash { from { background:#e6f0fb; } to { background:transparent; } }
+  .t { color:var(--muted); }
+  .type { font-weight:600; }
+  .type.LOGIN_FAILED { color:var(--high); }
+  .type.TRANSFER, .type.ADD_BENEFICIARY { color:var(--med); }
+  .sess { border:1px solid var(--line); border-left:5px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+  .sess.HIGH { border-left-color:var(--high); } .sess.MEDIUM { border-left-color:var(--med); } .sess.LOW { border-left-color:var(--low); }
+  .sess.fresh { animation: flash 2s ease-out; }
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .badge { font-weight:700; font-size:12px; padding:3px 10px; border-radius:20px; color:#fff; }
+  .badge.HIGH { background:var(--high); } .badge.MEDIUM { background:var(--med); } .badge.LOW { background:var(--low); }
+  .badge.NONE { background:#98a2b3; }
+  .meta { color:var(--muted); font-size:13px; }
+  ul { margin:10px 0 6px; padding-left:0; list-style:none; }
+  li { font-size:14px; padding:3px 0; }
+  .cat { display:inline-block; min-width:110px; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); }
+  details { margin-top:6px; font-size:12px; }
+  details table { border-collapse:collapse; margin-top:6px; width:100%; }
+  details td, details th { text-align:left; padding:3px 8px 3px 0; border-bottom:1px solid var(--line); }
+  .empty { color:var(--muted); font-size:14px; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div><b>SentinelPay Live Monitor</b> <span>&nbsp;events from Kafka, sessions scored on logout</span></div>
+  <div><a href="/bank/" target="_blank">Open bank</a><a href="/" target="_blank">Batch dashboard</a></div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Live event stream</h2>
+    <div id="feed"><div class="empty">Waiting for events from the bank...</div></div>
+  </div>
+  <div class="card">
+    <h2>Scored sessions</h2>
+    <div id="sessions"><div class="empty">No live sessions yet. Log in to the bank, do something, and log out.</div></div>
+  </div>
+</main>
+
+<script>
+let lastId = 0;
+let seenSessions = new Set();
+let firstLoad = true;
+const fmtTime = s => s.replace("T", " ").slice(0, 19);
+const DETECTOR_NAMES = { iforest: "Isolation Forest", ocsvm: "One-Class SVM", lof: "LOF", zscore: "Z-score", rules: "Rules" };
+const votesText = v => (v && v.length) ? v.map(n => DETECTOR_NAMES[n] || n).join(", ") : "none";
+const money = v => "₹ " + Number(v).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+
+function eventLine(e) {
+  let extra = "";
+  if (e.type === "TRANSFER") extra = ` ${money(e.amount)} to ${e.beneficiary}`;
+  if (e.type === "ADD_BENEFICIARY") extra = ` ${e.beneficiary}`;
+  return `<span class="t">${fmtTime(e.time)}</span> user ${e.userId} <span class="type ${e.type}">${e.type}</span>${extra}<br>` +
+         `<span class="t">&nbsp;&nbsp;${e.device} &middot; ${e.region}</span>`;
+}
+
+async function pollEvents() {
+  try {
+    const evs = await (await fetch("/api/live/events?after=" + lastId)).json();
+    if (evs.length) {
+      const feed = document.getElementById("feed");
+      if (lastId === 0) feed.innerHTML = "";
+      for (const e of evs) {
+        const div = document.createElement("div");
+        div.className = "ev" + (lastId === 0 ? "" : " new");
+        div.innerHTML = eventLine(e);
+        feed.prepend(div);
+      }
+      lastId = evs[evs.length - 1].id;
+    }
+  } catch (e) {}
+}
+
+async function pollSessions() {
+  try {
+    const list = await (await fetch("/api/live/sessions")).json();
+    if (!list.length) return;
+    document.getElementById("sessions").innerHTML = list.map(s => {
+      const level = s.riskLevel || "NONE";
+      const fresh = !firstLoad && !seenSessions.has(s.id) ? " fresh" : "";
+      seenSessions.add(s.id);
+      const reasons = s.reasons.map(r => `<li><span class="cat">${r.category}</span>${r.text}</li>`).join("");
+      const rows = s.events.map(e =>
+        `<tr><td>${fmtTime(e.time).slice(11)}</td><td>${e.type}</td><td>${e.device}</td><td>${e.region}</td>` +
+        `<td>${e.type === "TRANSFER" ? money(e.amount) : ""}</td><td>${e.beneficiary || ""}</td></tr>`).join("");
+      return `<div class="sess ${level}${fresh}">
+        <div class="top">
+          <div><b>Session ${s.id}</b> &middot; customer ${s.userId}</div>
+          <span class="badge ${level}">${level === "NONE" ? "UNSCORED" : level}</span>
+        </div>
+        <div class="meta">${fmtTime(s.startTime)} to ${fmtTime(s.endTime).slice(11)} &middot; ${s.eventCount} events
+          &middot; anomaly score ${s.riskScore} &middot; top category: ${s.topCategory || "-"}</div>
+        <div class="meta">Detectors that alerted: ${votesText(s.detectorVotes)}</div>
+        <ul>${reasons}</ul>
+        <details><summary>Session events</summary>
+          <table><tr><th>Time</th><th>Event</th><th>Device</th><th>Region</th><th>Amount</th><th>Beneficiary</th></tr>${rows}</table>
+        </details>
+      </div>`;
+    }).join("");
+    firstLoad = false;
+  } catch (e) {}
+}
+
+pollEvents(); pollSessions();
+setInterval(pollEvents, 1500);
+setInterval(pollSessions, 2000);
+</script>
+</body>
+</html>

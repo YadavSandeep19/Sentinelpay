@@ -16,6 +16,7 @@ import java.util.*;
 public class SessionizationService {
 
     private static final int TIMEOUT_MINUTES = 30;
+    public static final String LIVE = "LIVE";
 
     private final BankEventRepository eventRepo;
     private final BankSessionRepository sessionRepo;
@@ -29,7 +30,7 @@ public class SessionizationService {
     }
 
     public String run() {
-        sessionRepo.deleteAll();
+        sessionRepo.deleteAllInBatch();
         Map<Long, AppUser> users = new HashMap<>();
         for (AppUser u : userRepo.findAll()) users.put(u.getId(), u);
 
@@ -68,7 +69,11 @@ public class SessionizationService {
         return "sessions=" + sessions.size() + ", anomalous=" + anom;
     }
 
-    private BankSession build(List<BankEvent> evs, AppUser u, LocalDateTime prevEnd) {
+    /**
+     * Turns the events of one session into a BankSession with its label and features.
+     * Used by the batch run above and by LiveSessionService for mini-bank sessions.
+     */
+    public BankSession build(List<BankEvent> evs, AppUser u, LocalDateTime prevEnd) {
         BankSession s = new BankSession();
         BankEvent first = evs.get(0);
         BankEvent last = evs.get(evs.size() - 1);
@@ -78,11 +83,17 @@ public class SessionizationService {
         s.setEventCount(evs.size());
         s.setActionCount(evs.size());
 
-        // label: anomalous if any event came from an attack scenario
+        // label: anomalous if any event came from an attack scenario.
+        // LIVE events come from the mini-bank and have no ground truth, so they are never labelled anomalous.
         String scenario = "NORMAL";
         String campaign = null;
         boolean anomalous = false;
+        boolean live = false;
         for (BankEvent e : evs) {
+            if (LIVE.equals(e.getScenario())) {
+                live = true;
+                continue;
+            }
             if (!e.getScenario().startsWith("NORMAL")) {
                 anomalous = true;
                 scenario = e.getScenario();
@@ -91,7 +102,7 @@ public class SessionizationService {
             }
         }
         s.setAnomalous(anomalous);
-        s.setScenario(anomalous ? scenario : "NORMAL");
+        s.setScenario(anomalous ? scenario : (live ? LIVE : "NORMAL"));
         s.setCampaignId(campaign);
 
         Set<String> knownDevices = new HashSet<>(Arrays.asList(u.getKnownDevices().split(",")));

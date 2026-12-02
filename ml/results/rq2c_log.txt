@@ -1,0 +1,364 @@
+[k=1 seed=42] sessions=60201 attack sessions=403
+   W=  0h rule     campaign_recall=0.309 session_recall=0.309 pr_auc=0.212 fp=143
+   W=  0h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+   W= 48h rule     campaign_recall=0.431 session_recall=0.431 pr_auc=0.335 fp=128
+   W= 48h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+   W= 96h rule     campaign_recall=0.537 session_recall=0.537 pr_auc=0.395 fp=115
+   W= 96h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.983 fp=58
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+   W=168h rule     campaign_recall=0.707 session_recall=0.707 pr_auc=0.428 fp=94
+   W=168h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.984 fp=58
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=58
+[k=1 seed=43] sessions=60160 attack sessions=393
+   W=  0h rule     campaign_recall=0.328 session_recall=0.328 pr_auc=0.218 fp=140
+   W=  0h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=60
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=60
+   W= 48h rule     campaign_recall=0.445 session_recall=0.445 pr_auc=0.321 fp=126
+   W= 48h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.969 fp=60
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=60
+   W= 96h rule     campaign_recall=0.546 session_recall=0.546 pr_auc=0.347 fp=114
+   W= 96h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.983 fp=60
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=60
+   W=168h rule     campaign_recall=0.613 session_recall=0.613 pr_auc=0.336 fp=106
+   W=168h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.962 fp=60
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=60
+[k=1 seed=44] sessions=60386 attack sessions=440
+   W=  0h rule     campaign_recall=0.308 session_recall=0.308 pr_auc=0.212 fp=144
+   W=  0h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W= 48h rule     campaign_recall=0.450 session_recall=0.450 pr_auc=0.375 fp=127
+   W= 48h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W= 96h rule     campaign_recall=0.558 session_recall=0.558 pr_auc=0.433 fp=114
+   W= 96h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+   W=168h rule     campaign_recall=0.750 session_recall=0.750 pr_auc=0.467 fp=91
+   W=168h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.999 fp=61
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=61
+[k=1 seed=45] sessions=60089 attack sessions=448
+   W=  0h rule     campaign_recall=0.323 session_recall=0.323 pr_auc=0.241 fp=136
+   W=  0h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=46
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=46
+   W= 48h rule     campaign_recall=0.466 session_recall=0.466 pr_auc=0.359 fp=117
+   W= 48h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.994 fp=46
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=46
+   W= 96h rule     campaign_recall=0.549 session_recall=0.549 pr_auc=0.410 fp=106
+   W= 96h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.990 fp=46
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=46
+   W=168h rule     campaign_recall=0.556 session_recall=0.556 pr_auc=0.409 fp=105
+   W=168h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.947 fp=46
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=46
+[k=1 seed=46] sessions=60710 attack sessions=401
+   W=  0h rule     campaign_recall=0.339 session_recall=0.339 pr_auc=0.223 fp=139
+   W=  0h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.998 fp=57
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=57
+   W= 48h rule     campaign_recall=0.379 session_recall=0.379 pr_auc=0.291 fp=134
+   W= 48h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.997 fp=57
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=57
+   W= 96h rule     campaign_recall=0.476 session_recall=0.476 pr_auc=0.356 fp=122
+   W= 96h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.997 fp=57
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=57
+   W=168h rule     campaign_recall=0.613 session_recall=0.613 pr_auc=0.347 fp=105
+   W=168h iforest  campaign_recall=1.000 session_recall=1.000 pr_auc=0.992 fp=57
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=57
+[k=2 seed=42] sessions=60405 attack sessions=394
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.007 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.500 pr_auc=0.559 fp=120
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=59
+   W= 48h rule     campaign_recall=0.262 session_recall=0.148 pr_auc=0.043 fp=163
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.803 pr_auc=0.749 fp=83
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.992 pr_auc=0.752 fp=60
+   W= 96h rule     campaign_recall=0.475 session_recall=0.270 pr_auc=0.089 fp=148
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.967 pr_auc=0.813 fp=63
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.885 fp=59
+   W=168h rule     campaign_recall=0.393 session_recall=0.221 pr_auc=0.086 fp=154
+   W=168h iforest  campaign_recall=1.000 session_recall=0.836 pr_auc=0.685 fp=79
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.992 pr_auc=0.887 fp=60
+[k=2 seed=43] sessions=60295 attack sessions=408
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.006 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.500 pr_auc=0.559 fp=131
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=81
+   W= 48h rule     campaign_recall=0.300 session_recall=0.160 pr_auc=0.053 fp=165
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.880 pr_auc=0.709 fp=93
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.990 pr_auc=0.808 fp=82
+   W= 96h rule     campaign_recall=0.400 session_recall=0.210 pr_auc=0.075 fp=160
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.840 pr_auc=0.584 fp=97
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.801 fp=81
+   W=168h rule     campaign_recall=0.280 session_recall=0.140 pr_auc=0.063 fp=167
+   W=168h iforest  campaign_recall=1.000 session_recall=0.670 pr_auc=0.540 fp=114
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.880 fp=81
+[k=2 seed=44] sessions=60441 attack sessions=468
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.009 fp=182
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.500 pr_auc=0.573 fp=98
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=14
+   W= 48h rule     campaign_recall=0.274 session_recall=0.137 pr_auc=0.060 fp=159
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.792 pr_auc=0.781 fp=49
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.875 pr_auc=0.823 fp=35
+   W= 96h rule     campaign_recall=0.262 session_recall=0.137 pr_auc=0.101 fp=159
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.845 pr_auc=0.884 fp=40
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.863 pr_auc=0.843 fp=37
+   W=168h rule     campaign_recall=0.262 session_recall=0.155 pr_auc=0.092 fp=156
+   W=168h iforest  campaign_recall=1.000 session_recall=0.696 pr_auc=0.712 fp=65
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.869 pr_auc=0.864 fp=36
+[k=2 seed=45] sessions=60197 attack sessions=400
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.006 fp=179
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.500 pr_auc=0.552 fp=125
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=1.000 fp=71
+   W= 48h rule     campaign_recall=0.315 session_recall=0.157 pr_auc=0.042 fp=162
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.843 pr_auc=0.697 fp=88
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.991 pr_auc=0.826 fp=72
+   W= 96h rule     campaign_recall=0.333 session_recall=0.167 pr_auc=0.071 fp=161
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.843 pr_auc=0.712 fp=88
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.833 fp=71
+   W=168h rule     campaign_recall=0.333 session_recall=0.213 pr_auc=0.076 fp=156
+   W=168h iforest  campaign_recall=1.000 session_recall=0.704 pr_auc=0.599 fp=103
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.866 fp=71
+[k=2 seed=46] sessions=60735 attack sessions=424
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.007 fp=182
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.500 pr_auc=0.572 fp=120
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.999 fp=58
+   W= 48h rule     campaign_recall=0.274 session_recall=0.145 pr_auc=0.042 fp=164
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.742 pr_auc=0.711 fp=90
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.891 fp=58
+   W= 96h rule     campaign_recall=0.403 session_recall=0.210 pr_auc=0.076 fp=156
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.823 pr_auc=0.755 fp=80
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.929 fp=58
+   W=168h rule     campaign_recall=0.339 session_recall=0.194 pr_auc=0.079 fp=158
+   W=168h iforest  campaign_recall=1.000 session_recall=0.677 pr_auc=0.651 fp=98
+   W=168h ocsvm    campaign_recall=1.000 session_recall=1.000 pr_auc=0.910 fp=58
+[k=3 seed=42] sessions=60249 attack sessions=393
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.007 fp=180
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.333 pr_auc=0.204 fp=137
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.992 pr_auc=0.955 fp=52
+   W= 48h rule     campaign_recall=0.140 session_recall=0.054 pr_auc=0.025 fp=173
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.597 pr_auc=0.512 fp=103
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.682 pr_auc=0.590 fp=92
+   W= 96h rule     campaign_recall=0.349 session_recall=0.132 pr_auc=0.044 fp=163
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.581 pr_auc=0.383 fp=105
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.682 pr_auc=0.589 fp=92
+   W=168h rule     campaign_recall=0.442 session_recall=0.171 pr_auc=0.054 fp=158
+   W=168h iforest  campaign_recall=1.000 session_recall=0.589 pr_auc=0.380 fp=104
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.597 fp=94
+[k=3 seed=43] sessions=60360 attack sessions=429
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.008 fp=180
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.333 pr_auc=0.313 fp=131
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.939 pr_auc=0.947 fp=42
+   W= 48h rule     campaign_recall=0.122 session_recall=0.048 pr_auc=0.024 fp=173
+   W= 48h iforest  campaign_recall=0.959 session_recall=0.531 pr_auc=0.455 fp=102
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.680 pr_auc=0.524 fp=80
+   W= 96h rule     campaign_recall=0.388 session_recall=0.150 pr_auc=0.060 fp=158
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.633 pr_auc=0.486 fp=87
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.673 pr_auc=0.532 fp=81
+   W=168h rule     campaign_recall=0.388 session_recall=0.156 pr_auc=0.056 fp=157
+   W=168h iforest  campaign_recall=0.980 session_recall=0.524 pr_auc=0.348 fp=103
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.581 fp=82
+[k=3 seed=44] sessions=60424 attack sessions=489
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.009 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.333 pr_auc=0.308 fp=125
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.935 pr_auc=0.962 fp=24
+   W= 48h rule     campaign_recall=0.054 session_recall=0.018 pr_auc=0.031 fp=178
+   W= 48h iforest  campaign_recall=0.982 session_recall=0.554 pr_auc=0.466 fp=88
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.521 fp=69
+   W= 96h rule     campaign_recall=0.339 session_recall=0.113 pr_auc=0.059 fp=162
+   W= 96h iforest  campaign_recall=0.964 session_recall=0.583 pr_auc=0.494 fp=83
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.523 fp=69
+   W=168h rule     campaign_recall=0.286 session_recall=0.119 pr_auc=0.062 fp=161
+   W=168h iforest  campaign_recall=0.964 session_recall=0.518 pr_auc=0.369 fp=94
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.529 fp=69
+[k=3 seed=45] sessions=60306 attack sessions=411
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.006 fp=180
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.333 pr_auc=0.267 fp=142
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.956 pr_auc=0.934 fp=71
+   W= 48h rule     campaign_recall=0.132 session_recall=0.044 pr_auc=0.019 fp=175
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.614 pr_auc=0.482 fp=110
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.524 fp=104
+   W= 96h rule     campaign_recall=0.421 session_recall=0.140 pr_auc=0.041 fp=164
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.667 pr_auc=0.550 fp=104
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.442 fp=104
+   W=168h rule     campaign_recall=0.421 session_recall=0.149 pr_auc=0.040 fp=163
+   W=168h iforest  campaign_recall=1.000 session_recall=0.623 pr_auc=0.417 fp=109
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.513 fp=104
+[k=3 seed=46] sessions=60440 attack sessions=423
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.008 fp=182
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.333 pr_auc=0.320 fp=136
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.957 pr_auc=0.957 fp=50
+   W= 48h rule     campaign_recall=0.087 session_recall=0.029 pr_auc=0.022 fp=178
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.580 pr_auc=0.470 fp=102
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.681 pr_auc=0.651 fp=88
+   W= 96h rule     campaign_recall=0.326 session_recall=0.116 pr_auc=0.052 fp=166
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.609 pr_auc=0.472 fp=98
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.667 pr_auc=0.565 fp=90
+   W=168h rule     campaign_recall=0.283 session_recall=0.116 pr_auc=0.047 fp=166
+   W=168h iforest  campaign_recall=1.000 session_recall=0.435 pr_auc=0.337 fp=122
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.674 pr_auc=0.579 fp=89
+[k=4 seed=42] sessions=60198 attack sessions=372
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.007 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.250 pr_auc=0.151 fp=148
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.841 pr_auc=0.800 fp=70
+   W= 48h rule     campaign_recall=0.212 session_recall=0.053 pr_auc=0.016 fp=174
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.477 pr_auc=0.387 fp=118
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.545 pr_auc=0.394 fp=109
+   W= 96h rule     campaign_recall=0.455 session_recall=0.152 pr_auc=0.067 fp=161
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.629 pr_auc=0.426 fp=98
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.530 pr_auc=0.405 fp=111
+   W=168h rule     campaign_recall=0.485 session_recall=0.205 pr_auc=0.082 fp=154
+   W=168h iforest  campaign_recall=0.970 session_recall=0.515 pr_auc=0.334 fp=113
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.492 pr_auc=0.387 fp=116
+[k=4 seed=43] sessions=60267 attack sessions=420
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.007 fp=180
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.250 pr_auc=0.218 fp=150
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.875 pr_auc=0.890 fp=75
+   W= 48h rule     campaign_recall=0.033 session_recall=0.008 pr_auc=0.019 fp=179
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.408 pr_auc=0.254 fp=131
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.575 pr_auc=0.431 fp=111
+   W= 96h rule     campaign_recall=0.433 session_recall=0.117 pr_auc=0.043 fp=166
+   W= 96h iforest  campaign_recall=0.933 session_recall=0.542 pr_auc=0.334 fp=115
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.592 pr_auc=0.459 fp=109
+   W=168h rule     campaign_recall=0.600 session_recall=0.242 pr_auc=0.074 fp=151
+   W=168h iforest  campaign_recall=0.967 session_recall=0.475 pr_auc=0.232 fp=123
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.433 pr_auc=0.327 fp=128
+[k=4 seed=44] sessions=60417 attack sessions=504
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.010 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.250 pr_auc=0.231 fp=137
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.795 pr_auc=0.829 fp=41
+   W= 48h rule     campaign_recall=0.136 session_recall=0.040 pr_auc=0.031 fp=174
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.455 pr_auc=0.286 fp=101
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.511 pr_auc=0.474 fp=91
+   W= 96h rule     campaign_recall=0.364 session_recall=0.102 pr_auc=0.068 fp=163
+   W= 96h iforest  campaign_recall=0.818 session_recall=0.341 pr_auc=0.246 fp=121
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.386 pr_auc=0.344 fp=113
+   W=168h rule     campaign_recall=0.341 session_recall=0.102 pr_auc=0.079 fp=163
+   W=168h iforest  campaign_recall=0.955 session_recall=0.392 pr_auc=0.294 fp=112
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.364 pr_auc=0.282 fp=117
+[k=4 seed=45] sessions=60250 attack sessions=424
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.008 fp=181
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.250 pr_auc=0.245 fp=147
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.831 pr_auc=0.803 fp=68
+   W= 48h rule     campaign_recall=0.147 session_recall=0.037 pr_auc=0.023 fp=176
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.426 pr_auc=0.363 fp=123
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.485 pr_auc=0.362 fp=115
+   W= 96h rule     campaign_recall=0.471 session_recall=0.154 pr_auc=0.062 fp=160
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.537 pr_auc=0.377 fp=108
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.493 pr_auc=0.336 fp=114
+   W=168h rule     campaign_recall=0.529 session_recall=0.169 pr_auc=0.077 fp=158
+   W=168h iforest  campaign_recall=1.000 session_recall=0.471 pr_auc=0.318 fp=117
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.412 pr_auc=0.319 fp=125
+[k=4 seed=46] sessions=60565 attack sessions=384
+   W=  0h rule     campaign_recall=0.000 session_recall=0.000 pr_auc=0.006 fp=182
+   W=  0h iforest  campaign_recall=1.000 session_recall=0.250 pr_auc=0.251 fp=153
+   W=  0h ocsvm    campaign_recall=1.000 session_recall=0.897 pr_auc=0.807 fp=78
+   W= 48h rule     campaign_recall=0.172 session_recall=0.043 pr_auc=0.020 fp=177
+   W= 48h iforest  campaign_recall=1.000 session_recall=0.491 pr_auc=0.293 fp=125
+   W= 48h ocsvm    campaign_recall=1.000 session_recall=0.543 pr_auc=0.361 fp=119
+   W= 96h rule     campaign_recall=0.379 session_recall=0.121 pr_auc=0.046 fp=168
+   W= 96h iforest  campaign_recall=1.000 session_recall=0.629 pr_auc=0.373 fp=109
+   W= 96h ocsvm    campaign_recall=1.000 session_recall=0.578 pr_auc=0.371 fp=115
+   W=168h rule     campaign_recall=0.276 session_recall=0.121 pr_auc=0.070 fp=168
+   W=168h iforest  campaign_recall=1.000 session_recall=0.431 pr_auc=0.286 fp=132
+   W=168h ocsvm    campaign_recall=1.000 session_recall=0.474 pr_auc=0.332 fp=127
+
+=== RQ2: session recall at the 1% alert budget (mean over seeds) ===
+window_h           0      48     96     168
+spread detector                            
+1      iforest   1.000  1.000  1.000  1.000
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.321  0.434  0.533  0.648
+2      iforest   0.500  0.812  0.864  0.717
+       ocsvm     1.000  0.970  0.973  0.972
+       rule      0.000  0.149  0.199  0.185
+3      iforest   0.333  0.575  0.615  0.538
+       ocsvm     0.956  0.675  0.671  0.668
+       rule      0.000  0.039  0.130  0.142
+4      iforest   0.250  0.452  0.535  0.457
+       ocsvm     0.848  0.532  0.516  0.435
+       rule      0.000  0.036  0.129  0.168
+
+=== RQ2: campaign recall at the 1% alert budget (mean over seeds) ===
+window_h           0      48     96     168
+spread detector                            
+1      iforest   1.000  1.000  1.000  1.000
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.321  0.434  0.533  0.648
+2      iforest   1.000  1.000  1.000  1.000
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.000  0.285  0.375  0.321
+3      iforest   1.000  0.988  0.993  0.989
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.000  0.107  0.365  0.364
+4      iforest   1.000  1.000  0.950  0.978
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.000  0.140  0.420  0.446
+
+=== RQ2: PR-AUC (mean over seeds) ===
+window_h           0      48     96     168
+spread detector                            
+1      iforest   1.000  0.992  0.991  0.977
+       ocsvm     1.000  1.000  1.000  1.000
+       rule      0.221  0.337  0.388  0.397
+2      iforest   0.563  0.729  0.750  0.638
+       ocsvm     1.000  0.820  0.858  0.881
+       rule      0.007  0.048  0.082  0.079
+3      iforest   0.283  0.477  0.477  0.370
+       ocsvm     0.951  0.562  0.530  0.560
+       rule      0.008  0.024  0.051  0.052
+4      iforest   0.219  0.317  0.351  0.293
+       ocsvm     0.826  0.404  0.383  0.329
+       rule      0.008  0.022  0.057  0.076
+
+=== RQ2: test campaigns per seed (mean) ===
+spread
+1    123.8
+2     62.2
+3     46.4
+4     34.0
+
+=== RQ2: recovery share of the session recall lost by spreading ===
+detector         metric  spread  window_h  recall_k1_single  recall_single  recall_window  loss  recovery_share
+ iforest session_recall       2        48             1.000          0.500          0.812 0.500           0.624
+ iforest session_recall       2        96             1.000          0.500          0.864 0.500           0.727
+ iforest session_recall       2       168             1.000          0.500          0.717 0.500           0.433
+ iforest session_recall       3        48             1.000          0.333          0.575 0.667           0.362
+ iforest session_recall       3        96             1.000          0.333          0.615 0.667           0.422
+ iforest session_recall       3       168             1.000          0.333          0.538 0.667           0.307
+ iforest session_recall       4        48             1.000          0.250          0.452 0.750           0.269
+ iforest session_recall       4        96             1.000          0.250          0.535 0.750           0.381
+ iforest session_recall       4       168             1.000          0.250          0.457 0.750           0.276
+   ocsvm session_recall       2        48             1.000          1.000          0.970 0.000             NaN
+   ocsvm session_recall       2        96             1.000          1.000          0.973 0.000             NaN
+   ocsvm session_recall       2       168             1.000          1.000          0.972 0.000             NaN
+   ocsvm session_recall       3        48             1.000          0.956          0.675 0.044             NaN
+   ocsvm session_recall       3        96             1.000          0.956          0.671 0.044             NaN
+   ocsvm session_recall       3       168             1.000          0.956          0.668 0.044             NaN
+   ocsvm session_recall       4        48             1.000          0.848          0.532 0.152          -2.074
+   ocsvm session_recall       4        96             1.000          0.848          0.516 0.152          -2.181
+   ocsvm session_recall       4       168             1.000          0.848          0.435 0.152          -2.711
+    rule session_recall       2        48             0.321          0.000          0.149 0.321           0.465
+    rule session_recall       2        96             0.321          0.000          0.199 0.321           0.618
+    rule session_recall       2       168             0.321          0.000          0.185 0.321           0.574
+    rule session_recall       3        48             0.321          0.000          0.039 0.321           0.120
+    rule session_recall       3        96             0.321          0.000          0.130 0.321           0.405
+    rule session_recall       3       168             0.321          0.000          0.142 0.321           0.443
+    rule session_recall       4        48             0.321          0.000          0.036 0.321           0.113
+    rule session_recall       4        96             0.321          0.000          0.129 0.321           0.402
+    rule session_recall       4       168             0.321          0.000          0.168 0.321           0.522
+
+=== RQ2: false positives inside the budget, and the extra ones a window adds ===
+window_h             0     48     96    168  extra_fp_48h  extra_fp_96h  extra_fp_168h
+spread detector                                                                       
+1      iforest    56.4   56.4   56.4   56.4           0.0           0.0            0.0
+       ocsvm      56.4   56.4   56.4   56.4           0.0           0.0            0.0
+       rule      140.4  126.4  114.2  100.2         -14.0         -26.2          -40.2
+2      iforest   118.8   80.6   73.6   91.8         -38.2         -45.2          -27.0
+       ocsvm      56.6   61.4   61.2   61.2           4.8           4.6            4.6
+       rule      181.0  162.6  156.8  158.2         -18.4         -24.2          -22.8
+3      iforest   134.2  101.0   95.4  106.4         -33.2         -38.8          -27.8
+       ocsvm      47.8   86.6   87.2   87.6          38.8          39.4           39.8
+       rule      180.6  175.4  162.6  161.0          -5.2         -18.0          -19.6
+4      iforest   147.0  119.6  110.2  119.4         -27.4         -36.8          -27.6
+       ocsvm      66.4  109.0  112.4  122.6          42.6          46.0           56.2
+       rule      181.0  176.0  163.6  158.8          -5.0         -17.4          -22.2
+
+Tables written to /home/sandeep/sentinelpay/ml/results
+Note: synthetic data, labels come from the generator.

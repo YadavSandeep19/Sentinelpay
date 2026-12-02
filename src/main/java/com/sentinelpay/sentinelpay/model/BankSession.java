@@ -40,6 +40,7 @@ public class BankSession {
     private double riskScore;
     private String riskLevel;
     private String topCategory;
+    private String detectorVotes;   // detectors that raised an alert, comma separated
 
     public BankSession() {}
 
@@ -83,4 +84,6 @@ public class BankSession {
     public void setRiskLevel(String riskLevel) { this.riskLevel = riskLevel; }
     public String getTopCategory() { return topCategory; }
     public void setTopCategory(String topCategory) { this.topCategory = topCategory; }
+    public String getDetectorVotes() { return detectorVotes; }
+    public void setDetectorVotes(String detectorVotes) { this.detectorVotes = detectorVotes; }
 }

@@ -39,3 +39,7 @@ _backup/
 __pycache__/
 ml/model.joblib
 ml/data/scored_sessions.csv
+ml/data/
+_backup/
+__pycache__/
+*.joblib

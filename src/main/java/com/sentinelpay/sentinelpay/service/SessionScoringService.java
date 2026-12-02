@@ -51,6 +51,7 @@ public class SessionScoringService {
                 s.setRiskScore(((Number) r.get("score")).doubleValue());
                 s.setRiskLevel((String) r.get("risk"));
                 s.setTopCategory((String) r.get("top_category"));
+                s.setDetectorVotes(votes(r));
             }
         }
         sessionRepo.saveAll(all);
@@ -66,9 +67,35 @@ public class SessionScoringService {
                 + " (includes sessions of users the model trained on)";
     }
 
+    /** Scores a single session (used for live mini-bank sessions). Does not save it. */
+    public void scoreOne(BankSession s) {
+        List<Map<String, Object>> result = client.post()
+                .uri("/score")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(List.of(toPayload(s)))
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Map<String, Object>>>() {});
+        if (result == null || result.isEmpty()) return;
+        Map<String, Object> r = result.get(0);
+        s.setRiskScore(((Number) r.get("score")).doubleValue());
+        s.setRiskLevel((String) r.get("risk"));
+        s.setTopCategory((String) r.get("top_category"));
+        s.setDetectorVotes(votes(r));
+    }
+
+    /** Detectors that alerted on the session, as sent by the scoring service ("votes" is a list of names). */
+    private static String votes(Map<String, Object> r) {
+        Object v = r.get("votes");
+        if (!(v instanceof List<?> list)) return "";
+        List<String> names = new ArrayList<>();
+        for (Object o : list) names.add(String.valueOf(o));
+        return String.join(",", names);
+    }
+
     private Map<String, Object> toPayload(BankSession s) {
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("id", s.getId());
+        // a live session is scored before it is saved, so it has no id yet; the scoring service needs a number
+        m.put("id", s.getId() == null ? 0L : s.getId());
         m.put("failed_attempts", s.getFailedAttempts());
         m.put("new_device", s.isNewDevice() ? 1 : 0);
         m.put("new_region", s.isNewRegion() ? 1 : 0);
