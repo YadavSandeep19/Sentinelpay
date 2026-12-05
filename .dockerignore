@@ -1,0 +1,7 @@
+.git
+.idea
+_backup
+target
+ml
+docs
+*.md

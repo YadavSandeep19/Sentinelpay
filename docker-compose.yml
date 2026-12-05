@@ -1,0 +1,99 @@
+# SentinelPay stack: PostgreSQL, Kafka (single node, KRaft), the Python scoring
+# service and the Spring Boot application.
+#
+# Start:   docker compose up -d --build
+# Stop:    docker compose down          (data is kept in named volumes)
+# Reset:   docker compose down -v       (deletes the database and Kafka data)
+#
+# The scoring service needs ml/model.joblib on the host. Create it first with:
+#   ml/.venv/bin/python ml/train_model.py
+#
+# Host ports default to 5432, 9092, 8000 and 8080. If a local PostgreSQL, Kafka,
+# scoring service or Spring Boot is already running on those ports, use others:
+#   PG_PORT=5433 KAFKA_PORT=9094 SCORING_PORT=8001 APP_PORT=8082 docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: sentinelpay-postgres
+    environment:
+      POSTGRES_DB: sentinelpay
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sentinel}
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinelpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:4.0.0
+    container_name: sentinelpay-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: HOST://:9092,DOCKER://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:${KAFKA_PORT:-9092},DOCKER://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,HOST:PLAINTEXT,DOCKER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+    ports:
+      - "${KAFKA_PORT:-9092}:9092"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  scoring:
+    build:
+      context: ./ml
+    container_name: sentinelpay-scoring
+    ports:
+      - "${SCORING_PORT:-8000}:8000"
+    volumes:
+      - ./ml/model.joblib:/app/model.joblib:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelpay-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sentinelpay
+      SPRING_DATASOURCE_USERNAME: sentinel
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-sentinel}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SCORING_URL: http://scoring:8000
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      scoring:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  kafkadata:

@@ -43,3 +43,6 @@ ml/data/
 _backup/
 __pycache__/
 *.joblib
+
+### Paper drafts ###
+RESULTS_SECTION.md
